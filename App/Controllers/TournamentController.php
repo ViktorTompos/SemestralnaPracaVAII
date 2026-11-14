@@ -89,6 +89,7 @@ class TournamentController extends BaseController
         $tournament->setMaxTeams((int)$request->post('max_teams'));
         $tournament->setPrize((int)$request->post('prize'));
 
+
         $tournament->save();
         return $this->redirect($this->url('tournament.index'));
     }
