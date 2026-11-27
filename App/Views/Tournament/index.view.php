@@ -14,16 +14,23 @@
     <?php if (count($tournaments) == 0) { ?>
         <p>Zatiaľ nie sú pridané žiadne turnaje.</p>
     <?php } else { ?>
+        <div class="tournament-toolbar">
+            <input type="text" id="tournament-search" placeholder="Hľadať podľa názvu, hry alebo miesta...">
+            <select id="tournament-game-filter">
+                <option value="">Všetky hry</option>
+            </select>
+            <span id="tournament-summary"></span>
+        </div>
         <div class="tournaments-list">
-            <table class="tournaments-table">
+            <table class="tournaments-table" id="tournaments-table">
                 <thead>
                 <tr>
-                    <th>Názov</th>
-                    <th>Hra</th>
-                    <th>Začiatok</th>
-                    <th>Miesto</th>
-                    <th>Max. tímov</th>
-                    <th>Odmena</th>
+                    <th data-sort = "name" >Názov</th>
+                    <th data-sort = "game" >Hra</th>
+                    <th data-sort = "date" >Začiatok</th>
+                    <th data-sort = "location" >Miesto</th>
+                    <th data-sort = "maxTeams" >Max. tímov</th>
+                    <th data-sort = "prize" >Odmena</th>
                     <th>Akcie</th>
                 </tr>
                 </thead>
@@ -33,10 +40,13 @@
                         <!-- e je jedna z ochran pred XSS aby sa nespustali skripty kedze to je formular -->
                         <td><?= e($tournament->getName()) ?></td>
                         <td><?= e($tournament->getGame()) ?></td>
-                        <td><?= e(date('d.m.Y', strtotime($tournament->getStartDate()))) ?></td>
+                        <!-- Data html ignoruje, a potom js si moze zobrat len value -->
+                        <!-- PC: "2026-11-13" Uzivatel: 13.11.2026< -->
+                        <td data-value="<?= e($tournament->getStartDate()) ?>"><?= e(date('d.m.Y', strtotime($tournament->getStartDate()))) ?></td>
                         <td><?= e($tournament->getLocation()) ?></td>
-                        <td><?= e($tournament->getMaxTeams()) ?></td>
-                        <td><?= e($tournament->getPrize()) ?> €</td>
+                        <td data-value ="<?= e($tournament->getMaxTeams()) ?>"><?= e($tournament->getMaxTeams()) ?></td>
+                        <td data-value ="<?= e($tournament->getPrize()) ?>"><?= e($tournament->getPrize()) ?></td>
+
                         <td class="tournaments-actions">
                             <a href="<?= $link->url('tournament.edit', ['id' => $tournament->getId()]) ?>"
                                class="btn">Upraviť</a>

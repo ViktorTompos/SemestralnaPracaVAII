@@ -429,3 +429,7 @@ footer {
     font-size: 1rem;
     font-family: inherit;
 }
+
+.tournaments-table th[data-sort] {
+    cursor: pointer;
+}

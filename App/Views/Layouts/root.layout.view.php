@@ -56,5 +56,6 @@
             <span>5ZYI32</span>
         </div>
     </footer>
+    <script src="<?= $link->asset('js/tournaments.js') ?>"></script>
 </body>
 </html>
