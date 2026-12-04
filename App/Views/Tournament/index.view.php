@@ -2,13 +2,17 @@
 
 /** @var \Framework\Support\LinkGenerator $link */
 /** @var \App\Models\Tournament[] $tournaments */
+/** @var \Framework\Auth\AppUser $user */
+
+$isAdmin = $user->isLoggedIn() && $user->isAdmin();
 ?>
 
 <div class="container">
     <h1>Turnaje</h1>
-
     <p>
-        <a href="<?= $link->url('tournament.create') ?>" class="btn">Pridať turnaj</a>
+        <?php if ($isAdmin) { ?>
+            <a href="<?= $link->url('tournament.create') ?>" class="btn">Pridať turnaj</a>
+        <?php } ?>
     </p>
 
     <?php if (count($tournaments) == 0) { ?>
@@ -31,7 +35,9 @@
                     <th data-sort = "location" >Miesto</th>
                     <th data-sort = "maxTeams" >Max. tímov</th>
                     <th data-sort = "prize" >Odmena</th>
-                    <th>Akcie</th>
+                    <?php if ($isAdmin) { ?>
+                        <th>Akcie</th>
+                    <?php } ?>
                 </tr>
                 </thead>
                 <tbody>
@@ -45,16 +51,17 @@
                         <td data-value="<?= e($tournament->getStartDate()) ?>"><?= e(date('d.m.Y', strtotime($tournament->getStartDate()))) ?></td>
                         <td><?= e($tournament->getLocation()) ?></td>
                         <td data-value ="<?= e($tournament->getMaxTeams()) ?>"><?= e($tournament->getMaxTeams()) ?></td>
-                        <td data-value ="<?= e($tournament->getPrize()) ?>"><?= e($tournament->getPrize()) ?></td>
-
-                        <td class="tournaments-actions">
-                            <a href="<?= $link->url('tournament.edit', ['id' => $tournament->getId()]) ?>"
-                               class="btn">Upraviť</a>
-                            <form action="<?= $link->url('tournament.delete') ?>" method="post">
-                                <input type="hidden" name="id" value="<?= e($tournament->getId()) ?>">
-                                <button type="submit" class="btn">Zmazať</button>
-                            </form>
-                        </td>
+                        <td data-value ="<?= e($tournament->getPrize()) ?>"><?= e($tournament->getPrize()) ?> eur</td>
+                        <?php if ($isAdmin) { ?>
+                            <td class="tournaments-actions">
+                                <a href="<?= $link->url('tournament.edit', ['id' => $tournament->getId()]) ?>"
+                                   class="btn">Upraviť</a>
+                                <form action="<?= $link->url('tournament.delete') ?>" method="post">
+                                    <input type="hidden" name="id" value="<?= e($tournament->getId()) ?>">
+                                    <button type="submit" class="btn">Zmazať</button>
+                                </form>
+                            </td>
+                        <?php } ?>
                     </tr>
                 <?php } ?>
                 </tbody>

@@ -11,8 +11,6 @@ use Framework\Http\Responses\Response;
  * Class TournamentController
  * Akcie okolo turnajov: CRUD a staticky detail turnaja
  *
- * Prihlasenie zatial neriesim, vsetko je dostupne pre vsetkych
- *
  * @package App\Controllers
  */
 class TournamentController extends BaseController
@@ -20,14 +18,19 @@ class TournamentController extends BaseController
     /**
      * Authorizes controller actions based on the specified action name.
      *
-     * In this implementation, all actions are authorized unconditionally.
      *
      * @param string $action The action name to authorize.
-     * @return bool Returns true, allowing all actions.
+     * @return bool Returns true, allowing actions.
      */
     public function authorize(Request $request, string $action): bool
     {
-        return true;
+        //Toto moze vidiet kazdy tieto akcie
+        if (in_array($action, ['index', 'detail'])) {
+            return true;
+        }
+
+        //Ostatne sa pytame isLoggedIn a isAdmin
+        return $this->user->isLoggedIn() && $this->user->isAdmin();
     }
 
     /**

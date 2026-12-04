@@ -3,6 +3,7 @@
 namespace App\Controllers;
 
 use App\Configuration;
+use App\Models\User;
 use Exception;
 use Framework\Core\BaseController;
 use Framework\Http\Request;
@@ -49,12 +50,45 @@ class AuthController extends BaseController
         if ($request->hasValue('submit')) {
             $logged = $this->app->getAuthenticator()->login($request->value('username'), $request->value('password'));
             if ($logged) {
-                return $this->redirect($this->url("admin.index"));
+                return $this->redirect($this->url("tournament.index"));
             }
         }
 
         $message = $logged === false ? 'Bad username or password' : null;
         return $this->html(compact("message"));
+    }
+
+    public function register(Request $request): Response {
+        if (!$request->isPost()) {
+            return $this->html(['message' => null]);
+        }
+
+        $username = trim((string)$request->post('username'));
+        $password = (string)$request->post('password');
+        $password2 = (string)$request->post('password2');
+
+        $message = null;
+        if ($username === '' || $password === '') {
+            $message = 'Vyplň všetky polia.';
+        } elseif ($password !== $password2) {
+            $message = 'Heslá sa nezhodujú.';
+        } elseif (strlen($password) < 6) {
+            $message = 'Heslo musí mať aspoň 6 znakov.';
+        } elseif (count(User::getAll('username = ?', [$username])) > 0) {
+            $message = 'Toto meno už existuje.';
+        }
+
+        if ($message !== null) {
+            return $this->html(['message' => $message]);
+        }
+
+        $user = new User();
+        $user->setUsername($username);
+        $user->setPasswordHash(password_hash($password, PASSWORD_DEFAULT));
+        $user->setRole('user');
+        $user->save();
+
+        return $this->redirect($this->url('auth.login'));
     }
 
     /**
@@ -68,6 +102,6 @@ class AuthController extends BaseController
     public function logout(Request $request): Response
     {
         $this->app->getAuthenticator()->logout();
-        return $this->html();
+        return $this->redirect($this->url('tournament.index'));
     }
 }

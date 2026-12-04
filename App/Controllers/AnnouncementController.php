@@ -28,7 +28,11 @@ class AnnouncementController extends BaseController
      */
     public function authorize(Request $request, string $action): bool
     {
-        return true;
+        if(in_array($action, ['index'])) {
+            return true;
+        }
+
+        return $this->user->isLoggedIn() && $this->user->isAdmin();
     }
 
     /**

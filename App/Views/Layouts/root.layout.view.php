@@ -39,8 +39,12 @@
             </ul>
             <!--Prihlasenie registracia-->
             <div class="nav-auth">
-                <a href="#" class="btn">Prihlásiť sa</a>
-                <a href="#" class="btn">Registrácia</a>
+                <?php if ($user->isLoggedIn()) { ?>
+                    <span>Prihlásený: <b><?= e($user->getName()) ?></b></span>
+                        <a href="<?= $link->url('auth.logout') ?>" class="btn">Odhlásiť sa</a>
+                <?php } else { ?>
+                    <a href="<?= $link->url('auth.login') ?>" class="btn">Prihlásiť sa</a>
+                <?php } ?>
             </div>
         </nav>
     </header>

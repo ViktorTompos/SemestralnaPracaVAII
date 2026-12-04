@@ -115,3 +115,12 @@ Tímy nemajú vlastné tabuľky. Každý tím je len riadok v tabuľke Team a je
 - samostatná rola organizátora, ktorý spravuje len svoje turnaje,
 - prepojenie profilu s externými hernými účtami,
 - externé API (napr. údaje o hrách).
+
+## Testovacie účty
+
+| Meno | Heslo | Rola |
+|---|---|---|
+| admin | admin123 | admin (správa turnajov a oznamov) |
+| hrac | user123 | user (len prezeranie) |
+
+Nový používateľ sa dá zaregistrovať cez formulár (rola `user`).
